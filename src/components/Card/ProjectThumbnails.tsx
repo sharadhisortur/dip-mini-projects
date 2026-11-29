@@ -173,3 +173,67 @@ export function GeomThumbnail() {
     </svg>
   );
 }
+
+/** SVG thumbnail for Project 04 — Leaf Segmentation and Area Estimation */
+export function LeafThumbnail() {
+  return (
+    <svg viewBox="0 0 320 176" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bg04" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#061a12" />
+          <stop offset="100%" stopColor="#04100b" />
+        </linearGradient>
+        <filter id="glow04">
+          <feGaussianBlur stdDeviation="2.5" result="blur" />
+          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <rect width="320" height="176" fill="url(#bg04)" />
+
+      {/* Grid */}
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <line key={`v${i}`} x1={i * 40} y1="0" x2={i * 40} y2="176" stroke="#10b98108" strokeWidth="1" />
+      ))}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line key={`h${i}`} x1="0" y1={i * 44} x2="320" y2={i * 44} stroke="#10b98108" strokeWidth="1" />
+      ))}
+
+      {/* Left side: Original leaf with background noise */}
+      <g transform="translate(75, 88) rotate(-15)">
+        <path
+          d="M0,-50 C30,-30 30,30 0,50 C-30,30 -30,-30 0,-50 Z"
+          fill="#1e5234"
+          stroke="#10b981"
+          strokeWidth="1.2"
+          opacity="0.85"
+        />
+        <line x1="0" y1="-44" x2="0" y2="44" stroke="#34d399" strokeWidth="1" opacity="0.6" />
+      </g>
+      <text x="75" y="156" textAnchor="middle" fill="#059669" fontSize="7" fontFamily="monospace">leaf in scene</text>
+
+      {/* Arrow */}
+      <line x1="140" y1="88" x2="175" y2="88" stroke="#475569" strokeWidth="1.5" />
+      <polygon points="175,84 183,88 175,92" fill="#475569" />
+      <text x="158" y="80" textAnchor="middle" fill="#10b981" fontSize="7" fontFamily="monospace">HSV mask</text>
+
+      {/* Right side: Segmented leaf mask with glow & area scanline */}
+      <g transform="translate(235, 88) rotate(-15)">
+        <path
+          d="M0,-50 C30,-30 30,30 0,50 C-30,30 -30,-30 0,-50 Z"
+          fill="#064e3b"
+          stroke="#34d399"
+          strokeWidth="2"
+          filter="url(#glow04)"
+        />
+        <line x1="0" y1="-44" x2="0" y2="44" stroke="#6ee7b7" strokeWidth="1.5" />
+      </g>
+      <text x="235" y="156" textAnchor="middle" fill="#34d399" fontSize="7" fontFamily="monospace">segmented mask (area)</text>
+
+      {/* Pixel Area readout label */}
+      <g transform="translate(15, 18)">
+        <rect width="80" height="24" rx="4" fill="#09261a" stroke="#10b98140" strokeWidth="0.8" />
+        <text x="40" y="15" textAnchor="middle" fill="#6ee7b7" fontSize="8" fontFamily="monospace">Area: 14,820 px</text>
+      </g>
+    </svg>
+  );
+}

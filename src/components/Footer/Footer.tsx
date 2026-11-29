@@ -26,6 +26,7 @@ export default function Footer() {
               <li><Link to="/project/01" className="text-slate-500 hover:text-blue-400 text-xs transition-colors">01 — Laplacian Image Sharpening</Link></li>
               <li><Link to="/project/02" className="text-slate-500 hover:text-blue-400 text-xs transition-colors">02 — Morphological Hole Filling</Link></li>
               <li><Link to="/project/03" className="text-slate-500 hover:text-blue-400 text-xs transition-colors">03 — Geometrical Descriptor Classification</Link></li>
+              <li><Link to="/project/04" className="text-slate-500 hover:text-blue-400 text-xs transition-colors">04 — Leaf Segmentation &amp; Area Estimation</Link></li>
             </ul>
           </div>
 

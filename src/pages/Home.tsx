@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, FlaskConical, Layers, ChevronRight } from 'lucide-react';
+import { ArrowDown, FlaskConical, Layers, ChevronRight, Leaf } from 'lucide-react';
 import ProjectCard from '../components/Card/ProjectCard';
-import { LaplacianThumbnail, MorphThumbnail, GeomThumbnail } from '../components/Card/ProjectThumbnails';
+import { LaplacianThumbnail, MorphThumbnail, GeomThumbnail, LeafThumbnail } from '../components/Card/ProjectThumbnails';
 
 const projects = [
   {
@@ -30,6 +30,15 @@ const projects = [
     route: '/project/03',
     thumbnail: <GeomThumbnail />,
     accentColor: 'text-cyan-400',
+  },
+  {
+    number: '04',
+    title: 'Leaf Segmentation & Area Estimation',
+    description: 'Segment green plant leaves from complex backgrounds using HSV color-space and grayscale thresholding. Extract binary masks and compute calibrated physical leaf area.',
+    tags: ['HSV Segmentation', 'Thresholding', 'Area Estimation'],
+    route: '/project/04',
+    thumbnail: <LeafThumbnail />,
+    accentColor: 'text-emerald-400',
   },
 ];
 
@@ -62,7 +71,7 @@ export default function Home() {
           </h1>
 
           <p className="text-slate-400 text-lg leading-relaxed mb-10 max-w-xl mx-auto">
-            An interactive DIP laboratory featuring three hands-on mini‑projects covering spatial filtering, morphological processing, and geometrical feature analysis.
+            An interactive DIP laboratory featuring hands-on mini‑projects covering spatial filtering, morphological processing, geometrical feature analysis, and leaf segmentation.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -78,8 +87,8 @@ export default function Home() {
           {/* Stats row */}
           <div className="mt-14 flex flex-wrap justify-center gap-8">
             {[
-              { label: 'Projects', value: '3' },
-              { label: 'Techniques', value: '12+' },
+              { label: 'Projects', value: '4' },
+              { label: 'Techniques', value: '16+' },
               { label: 'Topics Covered', value: 'Ch. 3–11' },
             ].map(({ label, value }) => (
               <div key={label} className="text-center">
@@ -116,7 +125,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {projects.map((p) => (
             <ProjectCard key={p.number} {...p} />
           ))}
@@ -137,7 +146,7 @@ export default function Home() {
                 Digital Image Processing (DIP) is the discipline of applying computational algorithms to digital images to enhance their quality, extract meaningful information, or transform them for specific applications. It is foundational to computer vision, medical imaging, remote sensing, and AI-driven visual analysis.
               </p>
               <p className="text-slate-400 leading-relaxed mb-8">
-                These three mini-projects demonstrate key DIP concepts from spatial domain filtering and morphological operations to feature extraction and object classification — implemented as real, interactive browser experiments.
+                These four mini-projects demonstrate key DIP concepts from spatial domain filtering and morphological operations to feature extraction and plant leaf segmentation — implemented as real, interactive browser experiments.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a href="#projects" className="btn-primary">Explore Projects <ChevronRight size={15} /></a>
@@ -161,6 +170,11 @@ export default function Home() {
                   icon: <FlaskConical size={18} className="text-cyan-400" />,
                   title: 'Feature Extraction & Classification',
                   desc: 'Compute geometrical descriptors from segmented regions to identify and classify objects by shape attributes.',
+                },
+                {
+                  icon: <Leaf size={18} className="text-emerald-400" />,
+                  title: 'Color Segmentation & Area Estimation',
+                  desc: 'Isolate objects using HSV color space and grayscale thresholding, measure pixel coverage, and estimate physical surface area.',
                 },
               ].map(({ icon, title, desc }) => (
                 <div key={title} className="flex gap-4 p-5 rounded-xl bg-graphite-800 border border-slate-800">
